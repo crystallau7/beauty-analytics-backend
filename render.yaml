@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: beauty-analytics-backend
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_PASS
+        value: admin123  # ⚠️ 请在生产环境中修改为强密码
+      - key: PORT
+        value: 10000
+      # 可选：设置 IP 加密 SALT
+      # - key: IP_SALT
+      #   value: your-random-salt-here
+      # 如果使用 PostgreSQL：
+      # - key: DATABASE_URL
+      #   value: postgresql://user:password@host:5432/dbname
+
+
